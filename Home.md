@@ -97,7 +97,8 @@
 * **Box Model & Sizing:**
   * `width`, `height`: Sets `LayoutElement.minWidth` / `preferredWidth` and `minHeight` / `preferredHeight` (for `px`), or `flexibleWidth` / `flexibleHeight` (for `%`).
   * `min-width`, `min-height`: Sets explicit lower bounds via `LayoutElement.minWidth` / `minHeight`.
-  * `padding`, `padding-top`, `padding-bottom`, `padding-left`, `padding-right`: Sets `LayoutGroup.padding` (`RectOffset`).
+  * `padding`: Full CSS shorthand support: 1 value (`all`), 2 values (`V H`), 3 values (`T H B`), and 4 values (`T R B L`).
+  * `padding-top`, `padding-bottom`, `padding-left`, `padding-right`: Explicit directional overrides.
 
 * **Flex Alignment & Stretching:**
   * `align-items`: `stretch` (default), `center`, `flex-start`, `flex-end`.
