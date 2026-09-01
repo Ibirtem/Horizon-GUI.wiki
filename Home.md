@@ -83,15 +83,27 @@
 ## 5. CSS Styling Engine Reference
 
 ### Supported Properties & Unit Handling
+* **Unit System (`StyleUnitType`):**
+  * `px` *(e.g., `100px`, `12`)*: Fixed absolute sizing in canvas pixels.
+  * `%` *(e.g., `100%`, `50%`, `33.3%`)*: Proportional flex weight. Inside layout groups, compiled into `LayoutElement.flexibleWidth = value / 100` with `preferredWidth = -1` to guarantee equal and symmetrical multi-column division.
+  * `auto`: Unsets rigid dimension constraints, delegating sizing to content or layout controllers.
+
 * **Layout & Flexbox:**
-  * `flex-direction`: `row` (HorizontalLayoutGroup) | `column` (VerticalLayoutGroup, default).
-  * `flex-grow`: Sets `LayoutElement.flexibleWidth` / `flexibleHeight`.
+  * `flex-direction`: `row` (`HorizontalLayoutGroup`) | `column` (`VerticalLayoutGroup`, default).
+  * `flex`: Shorthand supporting single weights (`flex: 1`) and standard CSS tuples (`flex: 1 1 0`).
+  * `flex-grow`: Sets `LayoutElement.flexibleWidth` (in rows) or `flexibleHeight` (in columns).
   * `gap`, `spacing`: Sets `LayoutGroup.spacing` (px).
+
 * **Box Model & Sizing:**
-  * `width`, `height`: Sets `LayoutElement.minWidth` / `preferredWidth` and `minHeight` / `preferredHeight`.
+  * `width`, `height`: Sets `LayoutElement.minWidth` / `preferredWidth` and `minHeight` / `preferredHeight` (for `px`), or `flexibleWidth` / `flexibleHeight` (for `%`).
+  * `min-width`, `min-height`: Sets explicit lower bounds via `LayoutElement.minWidth` / `minHeight`.
   * `padding`, `padding-top`, `padding-bottom`, `padding-left`, `padding-right`: Sets `LayoutGroup.padding` (`RectOffset`).
-* **Alignment:**
-  * `align-items`: `center` (`MiddleCenter`), `flex-end` (`LowerRight`), `stretch` (`UpperLeft`).
+
+* **Flex Alignment & Stretching:**
+  * `align-items`: `stretch` (default), `center`, `flex-start`, `flex-end`.
+    * When `stretch`: Automatically enables cross-axis expansion (`childControlWidth` + `childForceExpandWidth` on columns; `childControlHeight` + `childForceExpandHeight` on rows).
+  * `justify-content`: `flex-start` (default), `center`, `flex-end`.
+  * *Alignment Mapping:* `align-items` and `justify-content` are mathematically resolved into the corresponding 2D `TextAnchor` (`UpperLeft`, `MiddleCenter`, `UpperCenter`, etc.) without manual offset tweaking.
 * **Visual & Borders:**
   * `background-color`: Supports Hex (`#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA`).
   * `border-radius`: Dynamically scales the 128x128 9-slice procedural background sprite by computing:
